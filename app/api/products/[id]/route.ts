@@ -14,6 +14,10 @@ export async function PUT(
   const { name, description, price, imageUrl, inStock, categoryId, subCategoryId } =
     await request.json()
 
+  const old = await prisma.product.findUnique({where:{id:Number(id)}})
+  if(!old) return NextResponse.json({error:"Ürün bulunamadı."},{status:404})
+  const sub = subCategoryId === undefined ? old.subCategoryId : subCategoryId
+  if(sub && !await prisma.subCategory.findFirst({where:{id:Number(sub),categoryId:Number(categoryId ?? old.categoryId)}})) return NextResponse.json({error:"Alt kategori geçersiz."},{status:400})
   const product = await prisma.product.update({
     where: { id: parseInt(id) },
     data: {

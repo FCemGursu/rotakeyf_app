@@ -1,3 +1,5 @@
+import { getPhotos } from "@/lib/gallery"
+import { originals } from "@/lib/photos"
 import { Gallery } from "@/components/motor/gallery"
 import "./motor.css"
 import { Navbar } from "@/components/navbar"
@@ -13,6 +15,7 @@ import { prisma } from "@/lib/prisma"
 export const dynamic = 'force-dynamic'
 
 export default async function MotorPage() {
+  const gallery = getPhotos().then(rows=>rows.filter(p=>!p.hidden)).catch(()=>originals)
   const [categories, listings] = await Promise.all([
     prisma.category.findMany({
       include: {
@@ -28,14 +31,15 @@ export default async function MotorPage() {
     console.error("Katalog verilerine ulaşılamadı")
     return [[], []] as [never[], never[]]
   })
+  const photos = await gallery
   const available = categories.filter(c => c.products.length > 0)
 
   return (
     <main className="rk">
-      <Navbar hasProducts={available.length > 0} hasListings={listings.length > 0} />
+      <Navbar hasGallery={photos.length > 0} hasProducts={available.length > 0} hasListings={listings.length > 0} />
       <MotorHero />
       <MotorServices />
-      <Gallery />
+      {photos.length > 0 && <Gallery photos={photos} />}
       {available.length > 0 && <MotorShop categories={available} />}
       <MotorSales listings={listings} />
       <MotorContact />

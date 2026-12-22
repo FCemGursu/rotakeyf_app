@@ -1,9 +1,9 @@
 ﻿import { MapPin, Phone, Clock, ArrowUpRight } from "lucide-react"
-import { directions, address, phone, displayPhone } from "./service"
+import { district, directions, address, phone, displayPhone } from "./service"
 
 export function MotorContact() {
   return <section id="iletisim" className="wrap contact">
-    <div className="eyebrow">Tepebaşı / Eskişehir</div>
+    <div className="eyebrow">Sanayi Çarşısı · {district} / Eskişehir</div>
     <h2>Bize ulaşın</h2>
     <div className="details">
       <a href={directions} target="_blank" rel="noopener noreferrer"><MapPin/><strong>Yol tarifi al <ArrowUpRight size={18}/></strong><p>{address}</p></a>
@@ -12,4 +12,3 @@ export function MotorContact() {
     </div>
   </section>
 }
-

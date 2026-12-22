@@ -4,13 +4,13 @@ import { Menu, Phone, X } from "lucide-react"
 import { useState } from "react"
 import { phone, displayPhone } from "./motor/service"
 
-export function Navbar({ hasListings, hasProducts }: { hasListings: boolean; hasProducts: boolean }) {
+export function Navbar({ hasListings, hasProducts, hasGallery }: { hasGallery:boolean; hasListings: boolean; hasProducts: boolean }) {
   const [open, setOpen] = useState(false)
   const links = [
     ["anasayfa", "Ana sayfa"], ["hizmetlerimiz", "Hizmetler"],
     ...(hasProducts ? [["urunlerimiz", "Ürünler"]] : []),
     ...(hasListings ? [["satilik-motosikletler", "İlanlar"]] : []),
-    ["servis", "Randevu"], ["galeri", "Galeri"], ["iletisim", "İletişim"]
+    ["servis", "Randevu"], ...(hasGallery ? [["galeri", "Galeri"]] : []), ["iletisim", "İletişim"]
   ]
   return <header onKeyDown={e => { if (e.key === "Escape") setOpen(false) }}>
     <div className="wrap top">
@@ -23,4 +23,3 @@ export function Navbar({ hasListings, hasProducts }: { hasListings: boolean; has
     </div>
   </header>
 }
-

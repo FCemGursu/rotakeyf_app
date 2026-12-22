@@ -1,0 +1,22 @@
+export const groups = ["Tümü", "Servis", "Atölye", "Ürünler"]
+export const originals = [
+  { src: "/yeni/usta.jpeg", group: 1, alt: "RotaKeyf işletme sahibi servis atölyesinde" },
+  { src: "/yeni/kare-8.jpeg", group: 2, alt: "Servis alanı ve motosiklet liftleri" },
+  { src: "/yeni/kare-5.jpeg", group: 1, alt: "Liftte bakıma alınan kırmızı motosiklet" },
+  { src: "/yeni/kare-22.jpeg", group: 3, alt: "Farklı ölçülerde motosiklet lastikleri" },
+  { src: "/yeni/kare-0.jpeg", group: 1, alt: "Sökülen motor ve arka tekerlek grubu" },
+  { src: "/yeni/kare-16.jpeg", group: 2, alt: "Atölyedeki lastik servis ekipmanları" },
+  { src: "/yeni/kare-3.jpeg", group: 1, alt: "Ustamız ön tekerlek üzerinde çalışırken" },
+  { src: "/yeni/kare-15.jpeg", group: 1, alt: "Bakım için hazırlanan tur motosikleti" },
+  { src: "/yeni/kare-20.jpeg", group: 3, alt: "Castrol motosiklet yağları" },
+  { src: "/yeni/kare-4.jpeg", group: 1, alt: "Servis liftindeki beyaz scooter" },
+  { src: "/yeni/kare-18.jpeg", group: 2, alt: "Atölyedeki kabinli elektrikli araç" },
+  { src: "/yeni/kare-2.jpeg", group: 1, alt: "Tezgahta motor ve aktarma sistemi" },
+  { src: "/yeni/kare-23.jpeg", group: 3, alt: "Motosiklet bakım malzemeleri ve aksesuarlar" },
+  { src: "/yeni/kare-7.jpeg", group: 1, alt: "Liftte ön takım kontrolü" },
+  { src: "/yeni/kare-21.jpeg", group: 3, alt: "Shell yağ ve bakım ürünleri" },
+  { src: "/yeni/kare-14.jpeg", group: 1, alt: "Klasik motosiklet servis alanında" },
+  { src: "/yeni/kare-19.jpeg", group: 3, alt: "Motor yağları ve bakım spreyleri" },
+  { src: "/yeni/kare-10.jpeg", group: 1, alt: "Atölyedeki siyah enduro motosiklet" },
+  { src: "/yeni/kare-6.jpeg", group: 1, alt: "Ön far ve süspansiyon detayları" },
+]

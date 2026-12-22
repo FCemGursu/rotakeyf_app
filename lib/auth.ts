@@ -1,30 +1,20 @@
-import { jwtVerify, SignJWT } from 'jose'
-import { cookies } from 'next/headers'
+import { jwtVerify, SignJWT } from "jose"
+import { cookies } from "next/headers"
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'fallback-secret-change-this'
-)
+const secret = process.env.JWT_SECRET
+const key = secret ? new TextEncoder().encode(secret) : null
 
-export async function signAdminToken(): Promise<string> {
-  return await new SignJWT({ role: 'admin' })
-    .setProtectedHeader({ alg: 'HS256' })
-    .setExpirationTime('7d')
-    .sign(JWT_SECRET)
+export async function signAdminToken() {
+  if (!key) throw new Error("JWT_SECRET eksik")
+  return new SignJWT({ role: "admin" }).setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt().setExpirationTime("8h").sign(key)
 }
 
-export async function verifyToken(token: string) {
+export async function isAuthenticated() {
+  const token = (await cookies()).get("admin-token")?.value
+  if (!key || !token) return false
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET)
-    return payload
-  } catch {
-    return null
-  }
-}
-
-export async function isAuthenticated(): Promise<boolean> {
-  const cookieStore = await cookies()
-  const token = cookieStore.get('admin-token')?.value
-  if (!token) return false
-  const payload = await verifyToken(token)
-  return payload !== null
+    const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] })
+    return payload.role === "admin" && typeof payload.exp === "number"
+  } catch { return false }
 }

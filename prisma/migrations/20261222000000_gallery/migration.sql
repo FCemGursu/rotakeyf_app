@@ -1,0 +1,8 @@
+CREATE TABLE "GalleryPhoto" (
+  "id" SERIAL PRIMARY KEY,
+  "src" TEXT NOT NULL UNIQUE,
+  "alt" TEXT NOT NULL,
+  "group" INTEGER NOT NULL,
+  "hidden" BOOLEAN NOT NULL DEFAULT false
+);
+ALTER TABLE "Product" ALTER COLUMN "inStock" DROP NOT NULL;

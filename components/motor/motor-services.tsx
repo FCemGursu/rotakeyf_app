@@ -1,14 +1,14 @@
 ﻿"use client"
 import { useState } from "react"
-import { ArrowUpRight, Wrench, Disc3, Package, Truck, MessageCircle } from "lucide-react"
+import { ArrowUpRight, Wrench, Disc3, Scale, CalendarDays, Activity, Settings, Zap, Cog, MessageCircle } from "lucide-react"
 import { services, whatsapp, phone, displayPhone } from "./service"
 
-const icons = [Wrench, Disc3, Package, Truck]
+const icons = [Wrench, Disc3, Scale, CalendarDays, Activity, Settings, Zap, Cog]
 export function MotorServices() {
   const [service, setService] = useState(services[0][0])
   const [bike, setBike] = useState("")
   const [note, setNote] = useState("")
-  const urgent = service === services[3][0]
+  const urgent = service === "Yol yardım"
   const message = ["Merhaba RotaKeyf,", service + " için " + (urgent ? "yardım istiyorum." : "uygunluğunuzu öğrenebilir miyim?"), bike.trim() && "Motorum: " + bike.trim(), note.trim()].filter(Boolean).join("\n")
   return <>
     <section className="wrap services" id="hizmetlerimiz">
@@ -31,7 +31,7 @@ export function MotorServices() {
           <a className="direct" href={"tel:"+phone}>Yolda mı kaldınız? {displayPhone}</a>
         </div>
         <form onSubmit={e=>{ e.preventDefault(); window.location.assign(whatsapp(message)) }}>
-          <label>Hizmet<select value={service} onChange={e=>setService(e.target.value)}>{services.map(([name])=><option key={name}>{name}</option>)}</select></label>
+          <label>Hizmet<select value={service} onChange={e=>setService(e.target.value)}>{services.map(([name])=><option key={name}>{name}</option>)}<option>Aksesuar ve ekipman</option><option>Yol yardım</option></select></label>
           <label>Motosiklet <input maxLength={85} placeholder="Marka ve model" value={bike} onChange={e=>setBike(e.target.value)}/></label>
           <label className="wide">{urgent ? "Bulunduğunuz yer" : "Tercih ettiğiniz gün veya notunuz"}
             <textarea maxLength={450} rows={2} value={note} onChange={e=>setNote(e.target.value)} placeholder={urgent ? "Konumunuzu tarif edin" : "Örn. Salı öğleden sonra uygun olur mu?"}/>
@@ -42,4 +42,3 @@ export function MotorServices() {
     </section>
   </>
 }
-

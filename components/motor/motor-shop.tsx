@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { whatsapp } from "./service"
 import Image from "next/image"
 import { Settings } from "lucide-react"
 
@@ -15,7 +16,7 @@ type Product = {
   description?: string | null
   price?: string | null
   imageUrl?: string | null
-  inStock: boolean
+  inStock: boolean | null
   categoryId: number
   subCategoryId?: number | null
 }
@@ -145,7 +146,7 @@ export function MotorShop({ categories }: { categories: Category[] }) {
                           </span>
                         </div>
                         <div className="absolute top-3 right-3">
-                          <span className={`w-2.5 h-2.5 rounded-full block ring-2 ring-black ${product.inStock ? "bg-green-400" : "bg-red-400"}`} />
+                          <span className={`w-2.5 h-2.5 rounded-full block ring-2 ring-black ${product.inStock === null ? "bg-amber-400" : product.inStock ? "bg-green-400" : "bg-red-400"}`} />
                         </div>
                       </div>
 
@@ -160,8 +161,8 @@ export function MotorShop({ categories }: { categories: Category[] }) {
                           </p>
                         )}
                         <div className="flex items-center justify-between mt-2">
-                          <span className={`text-xs font-medium ${product.inStock ? "text-green-500" : "text-red-500"}`}>
-                            {product.inStock ? "Stokta Var" : "Tükendi"}
+                          <span className={`text-xs font-medium ${product.inStock === null ? "text-amber-300" : product.inStock ? "text-green-500" : "text-red-500"}`}>
+                            {product.inStock === null ? <a className="underline" href={whatsapp("Merhaba, "+product.name+" için stok ve fiyat bilgisi alabilir miyim?")}>Stok sor</a> : product.inStock ? "Stokta Var" : "Tükendi"}
                           </span>
                         </div>
                       </div>

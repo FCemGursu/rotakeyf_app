@@ -23,9 +23,9 @@ export default function AdminLoginPage() {
     })
 
     if (res.ok) {
-      router.push("/admin")
+      router.replace("/admin")
     } else {
-      setError("Geçersiz şifre")
+      setError((await res.json()).error || "Giriş başarısız")
     }
 
     setLoading(false)

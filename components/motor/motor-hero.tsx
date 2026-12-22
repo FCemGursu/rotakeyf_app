@@ -1,12 +1,12 @@
 ﻿import Image from "next/image"
 import { ArrowUpRight, MapPin, CalendarDays } from "lucide-react"
-import { directions } from "./service"
+import { district, directions } from "./service"
 
 export function MotorHero() {
   return <section className="hero" id="anasayfa">
     <Image src="/yeni/kapakresmi.jpeg" alt="" fill preload sizes="(max-width:700px) 100vw, 56vw" />
     <div className="wrap">
-      <div className="eyebrow">Eskişehir · Tepebaşı</div>
+      <div className="eyebrow">Eskişehir · {district}</div>
       <h1>Motosiklet<br/><em>Bakım & Servis</em></h1>
       <p>Periyodik bakımdan lastik değişimine, motosikletiniz için ihtiyacınız olan hizmetler tek adreste.</p>
       <div className="actions">
@@ -16,4 +16,3 @@ export function MotorHero() {
     </div>
   </section>
 }
-

@@ -29,13 +29,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Eksik alan' }, { status: 400 })
   }
 
+  if(subCategoryId && !await prisma.subCategory.findFirst({where:{id:Number(subCategoryId),categoryId:Number(categoryId)}})) return NextResponse.json({error:"Alt kategori geçersiz."},{status:400})
   const product = await prisma.product.create({
     data: {
       name: name.trim(),
       description: description?.trim() || null,
       price: price?.trim() || null,
       imageUrl: imageUrl || null,
-      inStock: inStock ?? true,
+      inStock: inStock === undefined ? null : inStock,
       categoryId: parseInt(categoryId),
       subCategoryId: subCategoryId ? parseInt(subCategoryId) : null,
     },

@@ -5,29 +5,9 @@ import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react"
 import { useRef, useState } from "react"
 import styles from "./gallery.module.css"
 
-const groups = ["Tümü", "Servis", "Atölye", "Ürünler"]
-const photos = [
-  { src: "/yeni/kare-3.jpeg", group: 1, alt: "Ustamız ön tekerlek üzerinde çalışırken" },
-  { src: "/yeni/kare-8.jpeg", group: 2, alt: "Servis alanı ve motosiklet liftleri" },
-  { src: "/yeni/kare-5.jpeg", group: 1, alt: "Liftte bakıma alınan kırmızı motosiklet" },
-  { src: "/yeni/kare-22.jpeg", group: 3, alt: "Farklı ölçülerde motosiklet lastikleri" },
-  { src: "/yeni/kare-0.jpeg", group: 1, alt: "Sökülen motor ve arka tekerlek grubu" },
-  { src: "/yeni/kare-16.jpeg", group: 2, alt: "Atölyedeki lastik servis ekipmanları" },
-  { src: "/yeni/kare-15.jpeg", group: 1, alt: "Bakım için hazırlanan tur motosikleti" },
-  { src: "/yeni/kare-20.jpeg", group: 3, alt: "Castrol motosiklet yağları" },
-  { src: "/yeni/kare-4.jpeg", group: 1, alt: "Servis liftindeki beyaz scooter" },
-  { src: "/yeni/kare-18.jpeg", group: 2, alt: "Atölyedeki kabinli elektrikli araç" },
-  { src: "/yeni/kare-2.jpeg", group: 1, alt: "Tezgahta motor ve aktarma sistemi" },
-  { src: "/yeni/kare-23.jpeg", group: 3, alt: "Motosiklet bakım malzemeleri ve aksesuarlar" },
-  { src: "/yeni/kare-7.jpeg", group: 1, alt: "Liftte ön takım kontrolü" },
-  { src: "/yeni/kare-21.jpeg", group: 3, alt: "Shell yağ ve bakım ürünleri" },
-  { src: "/yeni/kare-14.jpeg", group: 1, alt: "Klasik motosiklet servis alanında" },
-  { src: "/yeni/kare-19.jpeg", group: 3, alt: "Motor yağları ve bakım spreyleri" },
-  { src: "/yeni/kare-10.jpeg", group: 1, alt: "Atölyedeki siyah enduro motosiklet" },
-  { src: "/yeni/kare-6.jpeg", group: 1, alt: "Ön far ve süspansiyon detayları" },
-]
+import {groups} from "@/lib/photos"
 
-export function Gallery() {
+export function Gallery({photos}:{photos:{src:string;alt:string;group:number}[]}) {
   const [group, setGroup] = useState(0)
   const [expanded, setExpanded] = useState(false)
   const [index, setIndex] = useState<number | null>(null)
@@ -42,13 +22,13 @@ export function Gallery() {
     <div className={styles.heading}>
       <h2>Servisten kareler</h2>
       <div className={styles.filters}>
-        {groups.map((text, i) => <button type="button" key={text} aria-pressed={group === i}
+        {groups.map((text, i) => (!i || photos.some(p=>p.group===i)) && <button type="button" key={text} aria-pressed={group === i}
           onClick={() => {setGroup(i); setExpanded(false)}}>{text}</button>)}
       </div>
     </div>
     <div className={styles.grid}>
       {(expanded ? items : items.slice(0, 6)).map((p, i) =>
-        <button key={p.src} type="button" aria-haspopup="dialog" onClick={() => {
+        <button data-featured={p.src === "/yeni/usta.jpeg"} key={p.src} type="button" aria-haspopup="dialog" onClick={() => {
           setIndex(i)
           dialog.current?.showModal()
         }}>
@@ -77,7 +57,7 @@ export function Gallery() {
         }
       }}>
         <div><Image key={current.src} src={current.src} fill sizes="(max-width: 680px) 96vw, 65vh" loading="eager" alt={current.alt}/></div>
-        <figcaption aria-live="polite">{(index ?? 0)+1} / {items.length} · {current.alt}</figcaption>
+        <figcaption className="sr-only" aria-live="polite">{(index ?? 0)+1} / {items.length} · {current.alt}</figcaption>
       </figure>}
       <button aria-label="Sonraki fotoğraf" onClick={()=>move(1)}><ArrowRight/></button>
     </dialog>
