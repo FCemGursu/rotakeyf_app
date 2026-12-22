@@ -61,7 +61,8 @@ export function MotorShop({ categories }: { categories: Category[] }) {
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Ürünlerimiz</h2>
             <div className="w-20 h-1 bg-primary mx-auto mb-3" />
-            <p className="text-gray-400 text-sm">Kategori seçerek ürünleri listeleyin</p>
+            <p className="text-gray-400 text-sm">Kategori seçerek ürünleri listeleyin.</p>
+            <p className="mt-2 text-sm text-gray-300">Güncel ürün fiyatları için <a className="underline underline-offset-4" href="#iletisim">bizimle iletişime geçiniz</a>.</p>
           </div>
 
           <div className="flex flex-wrap justify-center gap-3">
