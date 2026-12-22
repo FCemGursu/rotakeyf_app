@@ -31,11 +31,11 @@ export function MotorPartners() {
           <div className="w-16 h-0.5 bg-primary mx-auto mt-4" />
         </div>
 
-        <div className="flex items-center justify-center gap-6 md:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 place-items-center gap-4">
           {partners.map((partner) => (
             <div
               key={partner.name}
-              className="relative w-56 h-30"
+              className="relative w-full max-w-40 h-20"
             >
               <Image
                 src={partner.logo}

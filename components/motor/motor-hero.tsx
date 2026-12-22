@@ -1,45 +1,19 @@
-import Image from "next/image"
+﻿import Image from "next/image"
+import { ArrowUpRight, MapPin, CalendarDays } from "lucide-react"
+import { directions } from "./service"
 
 export function MotorHero() {
- 
-
-
-  return (
-    <section className="relative min-h-[70vh] flex items-center pt-16">
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/arkaplan2.png"
-          alt="Rota Keyf Motor"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/50" />
+  return <section className="hero" id="anasayfa">
+    <Image src="/servis.webp" alt="" fill preload sizes="100vw" />
+    <div className="wrap">
+      <div className="eyebrow">Eskişehir · Tepebaşı</div>
+      <h1>Motosiklet<br/><em>Bakım & Servis</em></h1>
+      <p>Periyodik bakımdan lastik değişimine, motosikletiniz için ihtiyacınız olan hizmetler tek adreste.</p>
+      <div className="actions">
+        <a className="action" href="#servis"><CalendarDays/>Randevu talep et</a>
+        <a className="action outline" href={directions} target="_blank" rel="noopener noreferrer"><MapPin/>Yol tarifi al<ArrowUpRight/></a>
       </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 mt-12">
-        <div className="max-w-2xl">
-          <div className="relative w-[260px] sm:w-[360px] h-[130px] sm:h-[180px] mb-2 select-none">
-            <Image
-              src="/rotayazı.png"
-              alt="Rotakeyf"
-              fill
-              className="object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.25)]"
-              sizes="(max-width: 640px) 260px, 360px"
-              priority
-            />
-          </div>
-          <h1 className="text-2xl md:text-3xl text-primary font-semibold mb-4">
-            Motosiklet Bakım ve Servis
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Eskişehir’de motosikletinizin periyodik bakımı ve yağ değişimi için bize ulaşın.
-          </p>
-          <a href="#iletisim" className="inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">
-            Servisle iletişime geç
-          </a>
-        </div>
-      </div>
-    </section>
-  )
+    </div>
+  </section>
 }
+

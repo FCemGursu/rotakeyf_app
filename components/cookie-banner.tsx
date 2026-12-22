@@ -8,7 +8,9 @@ export function CookieBanner() {
 
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent")
-    if (!consent) setVisible(true)
+    if (consent) return
+    const frame = requestAnimationFrame(() => setVisible(true))
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   function accept() {

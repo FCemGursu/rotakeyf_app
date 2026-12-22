@@ -28,7 +28,7 @@ type Category = {
 }
 
 export function MotorShop({ categories }: { categories: Category[] }) {
-  const [activeCategory, setActiveCategory] = useState<number | null>(null)
+  const [activeCategory, setActiveCategory] = useState<number | null>(categories[0]?.id ?? null)
   const [activeSubCategory, setActiveSubCategory] = useState<number | null>(null)
 
   const allProducts = categories.flatMap((c) => c.products)
@@ -153,6 +153,7 @@ export function MotorShop({ categories }: { categories: Category[] }) {
                         <h3 className="text-sm font-semibold text-foreground mb-1 truncate">
                           {product.name}
                         </h3>
+                        {product.price && <p className="text-white font-semibold">{product.price}</p>}
                         {product.description && (
                           <p className="text-xs text-muted-foreground mb-3 line-clamp-2">
                             {product.description}

@@ -1,3 +1,4 @@
+import "./motor.css"
 import { Navbar } from "@/components/navbar"
 import { MotorHero } from "@/components/motor/motor-hero"
 import { MotorServices } from "@/components/motor/motor-services"
@@ -22,14 +23,18 @@ export default async function MotorPage() {
     prisma.motorListing.findMany({
       orderBy: { createdAt: "desc" },
     }),
-  ])
+  ]).catch(() => {
+    console.error("Katalog verilerine ulaşılamadı")
+    return [[], []] as [never[], never[]]
+  })
+  const available = categories.filter(c => c.products.length > 0)
 
   return (
-    <main className="min-h-screen bg-background">
-      <Navbar hasListings={listings.length > 0} />
+    <main className="rk">
+      <Navbar hasProducts={available.length > 0} hasListings={listings.length > 0} />
       <MotorHero />
       <MotorServices />
-      <MotorShop categories={categories} />
+      {available.length > 0 && <MotorShop categories={available} />}
       <MotorSales listings={listings} />
       <MotorContact />
       <MotorPartners />

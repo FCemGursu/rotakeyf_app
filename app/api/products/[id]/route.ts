@@ -23,7 +23,7 @@ export async function PUT(
       ...(imageUrl !== undefined && { imageUrl: imageUrl || null }),
       ...(inStock !== undefined && { inStock }),
       ...(categoryId !== undefined && { categoryId: parseInt(categoryId) }),
-      subCategoryId: subCategoryId ? parseInt(subCategoryId) : null,
+      ...(subCategoryId !== undefined && { subCategoryId: subCategoryId ? parseInt(subCategoryId) : null }),
     },
     include: { category: true },
   })

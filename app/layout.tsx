@@ -1,20 +1,9 @@
 // app/layout.tsx
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bebas_Neue, Pacifico } from "next/font/google";
+import { Geist, Geist_Mono, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
-import { CookieBanner } from "@/components/cookie-banner"
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas-neue",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const pacifico = Pacifico({
-  variable: "--font-pacifico",
-  subsets: ["latin"],
-  weight: "400",
-});
+const display = Barlow_Condensed({variable:"--display", weight:"800", subsets:["latin","latin-ext"]})
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,9 +38,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/rotayazı.png",
-        width: 1200,
-        height: 630,
+        url: "/servis.webp",
+        width: 1983,
+        height: 793,
         alt: "Rotakeyf Motor",
       },
     ],
@@ -61,7 +50,7 @@ export const metadata: Metadata = {
     title: "Rotakeyf | Motosiklet Bakım ve Servis — Eskişehir",
     description:
     "Eskişehir’de motosiklet bakımı, yağ değişimi, aksesuarlar ve ikinci el motosiklet ilanları.",
-    images: ["/rotayazı.png"],
+    images: ["/servis.webp"],
   },
   icons: {
     icon: "/alperem.png",
@@ -84,11 +73,10 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} ${pacifico.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}
     >
       <body>
         {children}
-        <CookieBanner />
       </body>
     </html>
   );
