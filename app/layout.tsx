@@ -28,34 +28,21 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Rotakeyf | Cafe & Motosiklet",
+    default: "Rotakeyf | Motosiklet Bakım ve Servis",
     template: "%s | Rotakeyf",
   },
   description:
-    "Rotakeyf, Eskişehir'de motosiklet tutkunlarının buluşma noktası. Özel kahveler, nefis yemekler ve ikinci el motosiklet satışıyla hizmetinizdeyiz. Kafe, motor aksesuarları ve satılık motosikletler için bizi ziyaret edin.",
-  keywords: [
-    "rotakeyf",
-    "rotakeyf cafe",
-    "eskişehir motosiklet cafe",
-    "motosiklet kafesi eskişehir",
-    "motor cafe eskişehir",
-    "eskişehir cafe",
-    "motosiklet satış eskişehir",
-    "ikinci el motosiklet eskişehir",
-    "motor aksesuarları",
-    "motosiklet tutkunları",
-    "rota cafe",
-    "keyf cafe",
-  ],
+    "Eskişehir’de motosiklet bakımı, yağ değişimi, aksesuarlar ve ikinci el motosiklet ilanları.",
+  keywords: ["Rotakeyf", "Eskişehir motosiklet servisi", "motosiklet bakımı", "yağ değişimi"],
   authors: [{ name: "Rotakeyf" }],
   metadataBase: new URL("https://rotakeyf.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Rotakeyf | Cafe & Motosiklet — Eskişehir",
+    title: "Rotakeyf | Motosiklet Bakım ve Servis — Eskişehir",
     description:
-      "Eskişehir'de motosiklet tutkunlarının buluşma noktası. Özel kahveler, lezzetli yemekler ve satılık motosikletler.",
+    "Eskişehir’de motosiklet bakımı, yağ değişimi, aksesuarlar ve ikinci el motosiklet ilanları.",
     url: "https://rotakeyf.com",
     siteName: "Rotakeyf",
     locale: "tr_TR",
@@ -65,15 +52,15 @@ export const metadata: Metadata = {
         url: "/rotayazı.png",
         width: 1200,
         height: 630,
-        alt: "Rotakeyf Cafe & Motor",
+        alt: "Rotakeyf Motor",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rotakeyf | Cafe & Motosiklet — Eskişehir",
+    title: "Rotakeyf | Motosiklet Bakım ve Servis — Eskişehir",
     description:
-      "Eskişehir'de motosiklet tutkunlarının buluşma noktası. Özel kahveler ve satılık motosikletler.",
+    "Eskişehir’de motosiklet bakımı, yağ değişimi, aksesuarlar ve ikinci el motosiklet ilanları.",
     images: ["/rotayazı.png"],
   },
   icons: {

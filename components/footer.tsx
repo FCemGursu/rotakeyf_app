@@ -12,20 +12,7 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} RotaKeyf. Tüm hakları saklıdır.
           </p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Cafe
-            </Link>
-            <Link
-              href="/motor"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Motor
-            </Link>
-          </div>
+          <a href="#hizmetlerimiz" className="text-sm text-muted-foreground">Hizmetlerimiz</a>
         </div>
       </div>
     </footer>

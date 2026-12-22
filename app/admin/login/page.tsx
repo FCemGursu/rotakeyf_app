@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Coffee, Bike, Eye, EyeOff, Loader2, Lock } from "lucide-react"
+import { Bike, Eye, EyeOff, Loader2, Lock } from "lucide-react"
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState("")
@@ -36,7 +36,6 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Coffee className="w-8 h-8 text-primary" />
             <Bike className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground">

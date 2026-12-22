@@ -1,53 +1,39 @@
-import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
-import { HeroSection } from "@/components/cafe/hero-section"
-import { AboutSection } from "@/components/cafe/about-section"
-import { GallerySection } from "@/components/cafe/gallery-section"
-import { MenuSection } from "@/components/cafe/menu-section"
-import { ContactSection } from "@/components/cafe/contact-section"
+import { MotorHero } from "@/components/motor/motor-hero"
+import { MotorServices } from "@/components/motor/motor-services"
+import { MotorShop } from "@/components/motor/motor-shop"
+import { MotorSales } from "@/components/motor/motor-sales"
+import { MotorContact } from "@/components/motor/motor-contact"
 import { MotorPartners } from "@/components/motor/motor-partners"
 import { Footer } from "@/components/footer"
 import { prisma } from "@/lib/prisma"
 
-export const metadata: Metadata = {
-  title: "Rotakeyf | Cafe & Motor — Eskişehir",
-  description:
-    "Rotakeyf Cafe, Eskişehir'de motosiklet severler için özel tasarlanmış bir buluşma noktası. El yapımı kahveler, ev yemekleri, motosiklet aksesuarları ve satılık ikinci el motorsikletlerle sizi bekliyoruz.",
-  keywords: [
-    "rotakeyf",
-    "rotakeyf cafe eskişehir",
-    "motosiklet cafe eskişehir",
-    "eskişehir cafe",
-    "motor cafe",
-    "motosikletçi kafesi",
-    "eskişehir kahve",
-    "rotakeyf motor",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-}
-
 export const dynamic = 'force-dynamic'
 
-export default async function Home() {
-  const categories = await prisma.category.findMany({
-    where: { type: "cafe" },
-    include: { products: { orderBy: { createdAt: "asc" } } },
-    orderBy: { createdAt: "asc" },
-  })
+export default async function MotorPage() {
+  const [categories, listings] = await Promise.all([
+    prisma.category.findMany({
+      include: {
+        products: { orderBy: { createdAt: "asc" } },
+        subCategories: { orderBy: { createdAt: "asc" } },
+      },
+      orderBy: { createdAt: "asc" },
+    }),
+    prisma.motorListing.findMany({
+      orderBy: { createdAt: "desc" },
+    }),
+  ])
 
   return (
     <main className="min-h-screen bg-background">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <GallerySection />
-      <MenuSection categories={categories} />
-      <ContactSection />
+      <Navbar hasListings={listings.length > 0} />
+      <MotorHero />
+      <MotorServices />
+      <MotorShop categories={categories} />
+      <MotorSales listings={listings} />
+      <MotorContact />
       <MotorPartners />
       <Footer />
     </main>
   )
 }
-

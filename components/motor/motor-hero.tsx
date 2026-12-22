@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { Wrench, Droplet, Package, Bike } from "lucide-react"
 
 export function MotorHero() {
  
@@ -30,18 +29,15 @@ export function MotorHero() {
               priority
             />
           </div>
-          <p className="text-2xl md:text-3xl text-primary font-semibold mb-4">
-            MOTOR
-          </p>
+          <h1 className="text-2xl md:text-3xl text-primary font-semibold mb-4">
+            Motosiklet Bakım ve Servis
+          </h1>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Motosikletinizin bakımından yağ değişimine, ihtiyacınız olan tüm
-            techizat ve ürünlere ulaşabileceğiniz, satılık ikinci el motorları
-            da bulabileceğiniz Eskişehir&apos;in motor durağı.
+            Eskişehir’de motosikletinizin periyodik bakımı ve yağ değişimi için bize ulaşın.
           </p>
-
-          <div className="flex flex-wrap gap-6">
-           
-          </div>
+          <a href="#iletisim" className="inline-flex rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">
+            Servisle iletişime geç
+          </a>
         </div>
       </div>
     </section>

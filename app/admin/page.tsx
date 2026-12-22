@@ -8,7 +8,6 @@ import {
   Trash2,
   Edit2,
   LogOut,
-  Coffee,
   Bike,
   Upload,
   X,
@@ -19,7 +18,6 @@ import {
 type Category = {
   id: number
   name: string
-  type: string
   products: Product[]
   subCategories: SubCategory[]
 }
@@ -79,7 +77,7 @@ const emptyListingForm: ListingForm = {
 }
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<"cafe" | "motor" | "satis">("cafe")
+  const [activeTab, setActiveTab] = useState<"motor" | "satis">("motor")
   const [categories, setCategories] = useState<Category[]>([])
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(
     null
@@ -124,7 +122,7 @@ export default function AdminPage() {
   const fetchCategories = useCallback(async () => {
     setLoading(true)
     try {
-      const res = await fetch(`/api/categories?type=${activeTab === "satis" ? "motor" : activeTab}`)
+      const res = await fetch("/api/categories")
       const data = await res.json()
       setCategories(data)
     } finally {
@@ -132,7 +130,7 @@ export default function AdminPage() {
     }
     setSelectedCategory(null)
     setProducts([])
-  }, [activeTab])
+  }, [])
 
   const fetchProducts = useCallback(async (categoryId: number) => {
     setProductLoading(true)
@@ -173,7 +171,7 @@ export default function AdminPage() {
       setSubCategoryName("")
       setShowAddSubCategory(false)
       // Refresh categories to get updated subCategories
-      const catRes = await fetch(`/api/categories?type=${activeTab}`)
+      const catRes = await fetch("/api/categories")
       const catData = await catRes.json()
       setCategories(catData)
       const updated = catData.find((c: Category) => c.id === selectedCategory.id)
@@ -184,7 +182,7 @@ export default function AdminPage() {
   const handleDeleteSubCategory = async (id: number) => {
     if (!confirm("Bu alt kategoriyi silmek istediğinizden emin misiniz? Bu kategorideki ürünler kategorisize kalır.")) return
     await fetch(`/api/subcategories/${id}`, { method: "DELETE" })
-    const catRes = await fetch(`/api/categories?type=${activeTab}`)
+    const catRes = await fetch("/api/categories")
     const catData = await catRes.json()
     setCategories(catData)
     const updated = catData.find((c: Category) => c.id === selectedCategory?.id)
@@ -197,7 +195,7 @@ export default function AdminPage() {
     const res = await fetch("/api/categories", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: categoryName.trim(), type: activeTab }),
+      body: JSON.stringify({ name: categoryName.trim() }),
     })
     setSavingCategory(false)
     if (res.ok) {
@@ -335,7 +333,6 @@ export default function AdminPage() {
       <header className="sticky top-0 z-40 bg-card border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
-            <Coffee className="w-5 h-5 text-primary" />
             <Bike className="w-5 h-5 text-primary" />
           </div>
           <h1 className="text-xl font-bold text-foreground">RotaKeyf Admin</h1>
@@ -352,17 +349,6 @@ export default function AdminPage() {
       {/* Tabs */}
       <div className="bg-card/50 border-b border-border px-6">
         <div className="max-w-7xl mx-auto flex gap-1 pt-3">
-          <button
-            onClick={() => setActiveTab("cafe")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-t-lg text-sm font-medium transition-colors border-b-2 -mb-px ${
-              activeTab === "cafe"
-                ? "bg-background border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Coffee className="w-4 h-4" />
-            Kafe Yönetimi
-          </button>
           <button
             onClick={() => setActiveTab("motor")}
             className={`flex items-center gap-2 px-6 py-3 rounded-t-lg text-sm font-medium transition-colors border-b-2 -mb-px ${
@@ -564,11 +550,7 @@ export default function AdminPage() {
           {!selectedCategory ? (
             <div className="flex flex-col items-center justify-center h-64 text-center">
               <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-4">
-                {activeTab === "cafe" ? (
-                  <Coffee className="w-8 h-8 text-muted-foreground" />
-                ) : (
                   <Bike className="w-8 h-8 text-muted-foreground" />
-                )}
               </div>
               <p className="text-muted-foreground">
                 Ürünleri görüntülemek için sol taraftan bir kategori seçin
@@ -809,7 +791,7 @@ export default function AdminPage() {
               </div>
 
               {/* Alt Kategori (sadece motor) */}
-              {activeTab === "motor" && selectedCategory && selectedCategory.subCategories.length > 0 && (
+              {selectedCategory && selectedCategory.subCategories.length > 0 && (
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-1.5">
                     Alt Kategori

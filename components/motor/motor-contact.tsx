@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, AtSign } from "lucide-react"
+import { MapPin, Phone, Clock } from "lucide-react"
 
 const contactInfo = [
   {
@@ -16,16 +16,11 @@ const contactInfo = [
     title: "Çalışma Saatleri",
     content: "Pazartesi - Cuma\n11:00 - 20:00\n\nCumartesi - Pazar\nİletişime Geçiniz",
   },
-  {
-    icon: AtSign,
-    title: "Sosyal Medya",
-    content: "@rotakeyfmotocafe",
-  },
 ]
 
 export function MotorContact() {
   return (
-    <section className="py-16 px-4 bg-black border-t border-border">
+    <section id="iletisim" className="scroll-mt-16 py-16 px-4 bg-black border-t border-border">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -37,7 +32,7 @@ export function MotorContact() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {contactInfo.map((info, index) => (
             <div
               key={index}

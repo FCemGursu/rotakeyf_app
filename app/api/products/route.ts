@@ -5,12 +5,10 @@ import { isAuthenticated } from '@/lib/auth'
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const categoryId = searchParams.get('categoryId')
-  const type = searchParams.get('type')
 
   const products = await prisma.product.findMany({
     where: {
       ...(categoryId ? { categoryId: parseInt(categoryId) } : {}),
-      ...(type ? { category: { type } } : {}),
     },
     include: { category: true },
     orderBy: { createdAt: 'asc' },
