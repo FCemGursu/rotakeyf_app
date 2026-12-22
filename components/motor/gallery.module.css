@@ -1,0 +1,42 @@
+.gallery {padding: clamp(46px, 5vw, 88px) 0; border-bottom: 1px solid #303136}
+.heading,.filters {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.filters {margin-bottom:18px}
+.gallery button {cursor:pointer}
+.filters button,.more {border:1px solid #404145;padding:10px 16px;border-radius:6px;font-size:14px}
+.filters [aria-pressed=true] {background:#d62329;border-color:#d62329}
+.grid {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:clamp(158px,15vw,225px)}
+.grid button {position:relative;overflow:hidden;background:#1a1b1d;border-radius:9px}
+.grid button:nth-child(6n+1),.grid button:nth-child(6n+3) {grid-row:span 2}
+.grid button:nth-child(6n+3) {grid-column:3}
+.grid img {object-fit:cover;transition:transform .4s}
+.grid span,.viewer button {display:grid;place-items:center;border-radius:50%;background:#060708b0;color:white}
+.grid span {position:absolute;bottom:12px;right:12px;width:33px;height:33px}
+.grid button:hover img {transform:scale(1.045)}
+.grid button:hover span,.viewer button:hover,.more:hover,.filters button:hover {background:#c51d23}
+.more {display:block;margin:25px auto 0}
+.viewer {margin:auto;width:100%;height:100dvh;max-width:none;max-height:none;color:#fff;background:#090a0beF;padding:0}
+.viewer[open] {display:flex;align-items:center;justify-content:center;gap:2vw}
+.viewer::backdrop {background:#0009}
+:global(body):has(.viewer[open]) {overflow:hidden}
+.viewer button {width:48px;height:48px;border:1px solid #666;z-index:1}
+.viewer button:first-child {position:absolute;top:16px;right:16px}
+.viewer figure {width:min(75vw,75vh);text-align:center}
+.viewer figure div {position:relative;height:78dvh}
+.viewer img {object-fit:contain}
+.viewer figcaption {font-size:15px;margin-top:16px}
+@media(max-width:950px){
+.grid {grid-template-columns:repeat(3,1fr);grid-auto-rows:34vw}
+.grid button:nth-child(n) {grid-column:auto;grid-row:auto}
+}
+@media(max-width:680px){
+.grid {grid-template-columns:repeat(2,1fr);grid-auto-rows:56vw;gap:9px}
+.filters {width:100%;gap:3px}
+.filters button {font-size:13px;padding:10px 2px;flex:1}
+.viewer figure {width:96vw}
+.viewer figure div {height:62dvh}
+.viewer button:not(:first-child) {position:absolute;bottom:3dvh}
+.viewer button:nth-child(2) {left:20%}
+.viewer button:last-child {right:20%}
+.viewer figcaption {font-size:13px;margin:10px 0}
+}
+@media(prefers-reduced-motion:reduce){.grid button:hover img {transform:none}}

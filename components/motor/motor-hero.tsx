@@ -4,7 +4,7 @@ import { directions } from "./service"
 
 export function MotorHero() {
   return <section className="hero" id="anasayfa">
-    <Image src="/servis.webp" alt="" fill preload sizes="100vw" />
+    <Image src="/yeni/kapakresmi.jpeg" alt="" fill preload sizes="(max-width:700px) 100vw, 56vw" />
     <div className="wrap">
       <div className="eyebrow">Eskişehir · Tepebaşı</div>
       <h1>Motosiklet<br/><em>Bakım & Servis</em></h1>

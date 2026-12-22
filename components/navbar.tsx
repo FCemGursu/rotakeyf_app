@@ -10,7 +10,7 @@ export function Navbar({ hasListings, hasProducts }: { hasListings: boolean; has
     ["anasayfa", "Ana sayfa"], ["hizmetlerimiz", "Hizmetler"],
     ...(hasProducts ? [["urunlerimiz", "Ürünler"]] : []),
     ...(hasListings ? [["satilik-motosikletler", "İlanlar"]] : []),
-    ["servis", "Randevu"], ["iletisim", "İletişim"]
+    ["servis", "Randevu"], ["galeri", "Galeri"], ["iletisim", "İletişim"]
   ]
   return <header onKeyDown={e => { if (e.key === "Escape") setOpen(false) }}>
     <div className="wrap top">

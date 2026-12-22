@@ -1,3 +1,4 @@
+import { Gallery } from "@/components/motor/gallery"
 import "./motor.css"
 import { Navbar } from "@/components/navbar"
 import { MotorHero } from "@/components/motor/motor-hero"
@@ -34,6 +35,7 @@ export default async function MotorPage() {
       <Navbar hasProducts={available.length > 0} hasListings={listings.length > 0} />
       <MotorHero />
       <MotorServices />
+      <Gallery />
       {available.length > 0 && <MotorShop categories={available} />}
       <MotorSales listings={listings} />
       <MotorContact />

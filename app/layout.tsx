@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/servis.webp",
-        width: 1983,
-        height: 793,
+        url: "/yeni/kapakresmi.jpeg",
+        width: 960,
+        height: 1280,
         alt: "Rotakeyf Motor",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Rotakeyf | Motosiklet Bakım ve Servis — Eskişehir",
     description:
     "Eskişehir’de motosiklet bakımı, yağ değişimi, aksesuarlar ve ikinci el motosiklet ilanları.",
-    images: ["/servis.webp"],
+    images: ["/yeni/kapakresmi.jpeg"],
   },
   icons: {
     icon: "/alperem.png",
