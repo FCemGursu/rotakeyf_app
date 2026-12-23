@@ -84,3 +84,16 @@
 @media(min-width:941px){.rk .details{grid-template-columns:1.35fr .9fr 1fr 1fr}.rk .ig-icon{margin-right:-1vw}}
 @media(max-width:940px){.rk .ig-icon{margin-left:auto;margin-right:10px}.rk .top .call{margin-left:0}}
 @media(max-width:460px){.rk .top .call span{display:none}}
+
+.rk .hero .workshop-film {
+  position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;
+  object-position:54% 48%;z-index:-2;pointer-events:none;
+}
+.rk .hero:has(video)::after {
+  background:linear-gradient(90deg,#040506 30%,#040506df 37%,#04050687 48%,#0405060a 66%),
+    linear-gradient(0deg,#05060955,transparent 38%);
+}
+@media(max-width:700px) {
+  .rk .hero .workshop-film {width:100%;height:clamp(260px,70vw,360px);object-position:52% 38%}
+  .rk .hero:has(video)::after {background:linear-gradient(0deg,#08090b,transparent 37%)}
+}

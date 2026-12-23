@@ -1,3 +1,4 @@
+import { WorkshopFilm } from "./workshop-film"
 ﻿import Image from "next/image"
 import { ArrowUpRight, MapPin, CalendarDays } from "lucide-react"
 import { district, directions } from "./service"
@@ -5,6 +6,7 @@ import { district, directions } from "./service"
 export function MotorHero() {
   return <section className="hero" id="anasayfa">
     <Image src="/yeni/kapakresmi.jpeg" alt="" fill preload sizes="(max-width:700px) 100vw, 56vw" />
+    <WorkshopFilm />
     <div className="wrap">
       <div className="eyebrow">Eskişehir · {district}</div>
       <h1>Motosiklet<br/><em>Bakım & Servis</em></h1>
