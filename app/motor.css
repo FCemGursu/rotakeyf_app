@@ -78,3 +78,9 @@
 }
 @media(max-width:370px){.rk .call span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rk *{transition:none!important}}
+
+.rk .ig-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#7336ca,#cc206d 55%,#e86929);color:white}
+.rk .ig-icon:hover{filter:brightness(1.18)}
+@media(min-width:941px){.rk .details{grid-template-columns:1.35fr .9fr 1fr 1fr}.rk .ig-icon{margin-right:-1vw}}
+@media(max-width:940px){.rk .ig-icon{margin-left:auto;margin-right:10px}.rk .top .call{margin-left:0}}
+@media(max-width:460px){.rk .top .call span{display:none}}

@@ -1,4 +1,5 @@
 ﻿"use client"
+import { Instagram } from "./instagram"
 import Image from "next/image"
 import { Menu, Phone, X } from "lucide-react"
 import { useState } from "react"
@@ -18,6 +19,7 @@ export function Navbar({ hasListings, hasProducts, hasGallery }: { hasGallery:bo
       <nav id="navigation" className={open ? "expanded" : ""}>
         {links.map(([id, label])=><a key={id} href={"#"+id} onClick={()=>setOpen(false)}>{label}</a>)}
       </nav>
+      <Instagram compact />
       <a className="call" href={"tel:"+phone}><Phone size={17}/><span>{displayPhone}</span></a>
       <button className="toggle" aria-expanded={open} aria-controls="navigation" aria-label="Menü" onClick={()=>setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     </div>
